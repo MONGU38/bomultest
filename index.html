@@ -1695,7 +1695,10 @@ document.getElementById('resetBtn').addEventListener('click', () => {
                 }
             };
 
-            categories.forEach(category => renderFolder(category));
+            const recentIds2 = recentFolders.map(f => f.id);
+            categories.forEach(category => {
+                if (!recentIds2.includes(category.id)) renderFolder(category);
+            });
         }
 
         function moveOrCopyItem(toCategoryId, toCategoryName) {
@@ -2097,6 +2100,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
                 items: []
             };
             categories = [newCategory, ...categories];
+            saveRecentFolder(newCategory.id, newCategory.name);
             saveData();
             input.value = '';
             renderFolderSelectionList();
