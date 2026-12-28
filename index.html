@@ -628,8 +628,6 @@
     </style>
 </head>
 <body>
-    <div id="dbgUrl" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#fde047;color:#000;font-size:13px;font-weight:bold;padding:8px;word-break:break-all;"></div>
-    <script>document.getElementById('dbgUrl').textContent = 'URL: ' + location.href;</script>
     <!-- 초기 안내 화면 -->
     <div id="splash-screen" class="splash-screen">
         <div class="splash-content">
@@ -1100,7 +1098,6 @@
                 categories = updateCategories(categories);
             } else {
                 categories = [newCategory, ...categories];
-                saveRecentFolder(newCategory.id, newCategory.name);
             }
 
             saveData();
@@ -2010,10 +2007,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
                 recentCats.forEach(cat => renderFolder(cat, 0));
             }
 
-            const recentIds2 = recentFolders.map(f => f.id);
-            categories.forEach(category => {
-                if (!recentIds2.includes(category.id)) renderFolder(category);
-            });
+            categories.forEach(category => renderFolder(category));
         }
         
         function saveRecentFolder(categoryId, categoryName) {
