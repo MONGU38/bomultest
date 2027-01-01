@@ -1098,6 +1098,7 @@
                 categories = updateCategories(categories);
             } else {
                 categories = [newCategory, ...categories];
+                saveRecentFolder(newCategory.id, newCategory.name);
             }
 
             saveData();
@@ -2007,7 +2008,10 @@ document.getElementById('resetBtn').addEventListener('click', () => {
                 recentCats.forEach(cat => renderFolder(cat, 0));
             }
 
-            categories.forEach(category => renderFolder(category));
+            const recentIds2 = recentFolders.map(f => f.id);
+            categories.forEach(category => {
+                if (!recentIds2.includes(category.id)) renderFolder(category);
+            });
         }
         
         function saveRecentFolder(categoryId, categoryName) {
